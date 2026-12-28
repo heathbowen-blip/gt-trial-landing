@@ -356,6 +356,13 @@ src="https://www.facebook.com/tr?id=1462668409147452&ev=PageView&noscript=1"
         fbq("track", "Lead", { content_name: "3 Classes for $30 Trial" });
       }
     } catch (err) { /* tracking must never block signup */ }
+    // No text consent: leave the phone field blank so nothing downstream can text it,
+    // and pass the number as a call-only note for the studio.
+    data.call_only_note = "";
+    if (data.sms_consent !== "yes") {
+      data.call_only_note = "CALL ONLY, no text consent: " + data.phone + " (trial page " + new Date().toLocaleDateString("en-US") + ")";
+      data.phone = "";
+    }
     try {
       // Form-encoded: a JSON beacon arrives at Zapier with an empty body.
       var payload = new URLSearchParams(data);
